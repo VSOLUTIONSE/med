@@ -6,7 +6,7 @@ import { NavBar } from "../Navbar";
 import { TreatmentCard } from "../TreatmentCard";
 
 export const metadata: Metadata = {
-  title: "Treatments — MedAesthetics Bristol",
+  title: "Treatments | MedAesthetics Bristol",
   description:
     "Medical-led facial aesthetics in Bristol: anti-wrinkle injections, dermal fillers, skin rejuvenation and more. Every treatment begins with a consultation.",
 };
@@ -17,7 +17,7 @@ const treatments = [
     description:
       "Subtle, precise treatment to soften the appearance of expression lines while keeping you looking like yourself.",
     priceFrom: "£195",
-    duration: "30–45 mins",
+    duration: "30-45 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=1000&auto=format&fit=crop",
   },
@@ -26,7 +26,7 @@ const treatments = [
     description:
       "Carefully considered volume and definition to restore balance, structure and a refreshed, natural look.",
     priceFrom: "£250",
-    duration: "45–60 mins",
+    duration: "45-60 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1000&auto=format&fit=crop",
   },
@@ -35,14 +35,14 @@ const treatments = [
     description:
       "Evidence-led treatments that support healthier, brighter skin and a complexion that feels more confident.",
     priceFrom: "£150",
-    duration: "30–60 mins",
+    duration: "30-60 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1000&auto=format&fit=crop",
   },
   {
     title: "Lip enhancement",
     description:
-      "Subtle definition and hydration planned around your natural shape — balance first, never a one-size look.",
+      "Subtle definition and hydration planned around your natural shape. Balance first, never a one-size look.",
     priceFrom: "£250",
     duration: "45 mins",
     imageUrl:
@@ -81,7 +81,7 @@ export default function TreatmentsPage() {
       <NavBar />
 
       <main>
-        {/* Hero — Split diptych: copy left, proof image right */}
+        {/* Hero - Split diptych: copy left, proof image right */}
         <section
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
           aria-labelledby="treatments-hero-heading"
@@ -102,7 +102,7 @@ export default function TreatmentsPage() {
               </h1>
               <p className="mt-[var(--space-lg)] max-w-lg text-[var(--text-base)] leading-[1.8] text-[var(--color-ink-2)]">
                 From anti-wrinkle injections to medical-grade skin care, every
-                option here starts the same way — with a consultation, an honest
+                option here starts the same way, with a consultation, an honest
                 conversation, and a plan that belongs to you alone.
               </p>
               <div className="mt-[var(--space-xl)] flex flex-col gap-3 sm:flex-row">
@@ -154,7 +154,7 @@ export default function TreatmentsPage() {
               </div>
               <p className="max-w-xs text-[var(--text-sm)] leading-[1.7] text-[var(--color-muted)]">
                 Prices shown are &ldquo;from&rdquo; guides. Your exact plan is
-                quoted at consultation — never before, never after.
+                quoted at consultation. Never before, never after.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,7 +170,7 @@ export default function TreatmentsPage() {
           </div>
         </section>
 
-        {/* Included in every treatment — Split diptych: image left, copy right */}
+        {/* Included in every treatment - Split diptych: image left, copy right */}
         <section
           id="included"
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -198,7 +198,7 @@ export default function TreatmentsPage() {
               </h2>
               <p className="mt-[var(--space-lg)] max-w-md text-[var(--text-base)] leading-[1.8] text-[var(--color-ink-2)]">
                 Whatever brings you to us, the shape of your visit stays the
-                same — unhurried, informed, and led by clinicians who will tell
+                same: unhurried, informed, and led by clinicians who will tell
                 you honestly if a treatment is not right for you.
               </p>
               <ul className="mt-[var(--space-xl)]">
@@ -219,7 +219,7 @@ export default function TreatmentsPage() {
           </div>
         </section>
 
-        {/* Pricing honesty — typography only */}
+        {/* Pricing honesty - typography only */}
         <section
           className="bg-[var(--color-paper-3)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
           aria-labelledby="pricing-heading"
@@ -235,14 +235,13 @@ export default function TreatmentsPage() {
             <p className="mx-auto mt-[var(--space-lg)] max-w-xl text-[var(--text-base)] leading-[1.8] text-[var(--color-ink-2)]">
               The figures shown here are honest starting points. Your personal
               quote is confirmed at consultation, once we understand what you
-              need — and treatment only ever proceeds with your informed
-              consent. If nothing feels right, you leave with advice and no
-              obligation.
+              need, and treatment only ever proceeds with your informed consent.
+              If nothing feels right, you leave with advice and no obligation.
             </p>
           </div>
         </section>
 
-        {/* Closing CTA — dark navy, gold action */}
+        {/* Closing CTA - dark navy, gold action */}
         <section
           className="bg-[var(--color-ink)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)] text-center"
           aria-labelledby="treatments-cta-heading"
@@ -258,7 +257,7 @@ export default function TreatmentsPage() {
               Start with a conversation.
             </h2>
             <p className="mx-auto mt-[var(--space-lg)] max-w-lg text-[var(--text-base)] leading-[1.8] text-[var(--color-accent)]">
-              Bring your questions — about any treatment on this page, or
+              Bring your questions about any treatment on this page, or
               something you have not found yet. We will help you find it.
             </p>
             <div className="mt-[var(--space-xl)] flex flex-col justify-center gap-3 sm:flex-row">

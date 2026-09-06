@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalArticle, type LegalSection } from "../LegalArticle";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — MedAesthetics Bristol",
+  title: "Cookie Policy | MedAesthetics Bristol",
   description:
     "The cookies the MedAesthetics Bristol website uses, why we use them, and how to control them in your browser.",
 };
@@ -17,21 +17,21 @@ const sections: LegalSection[] = [
   {
     heading: "What we use",
     bullets: [
-      "Strictly necessary — keep the website secure and working as expected",
-      "Authentication — for clinic staff tools, our sign-in provider uses cookies to keep staff signed in securely",
-      "Analytics — only if enabled, anonymous usage statistics that help us improve the site",
+      "Strictly necessary: keep the website secure and working as expected",
+      "Authentication: for clinic staff tools, our sign-in provider uses cookies to keep staff signed in securely",
+      "Analytics: only if enabled, anonymous usage statistics that help us improve the site",
     ],
   },
   {
     heading: "Third-party cookies",
     paragraphs: [
-      "Some functionality is provided by trusted third parties — our authentication and hosting providers, and the service behind the AI assistant. These services may set their own strictly necessary cookies when they are used.",
+      "Some functionality is provided by trusted third parties, including our authentication and hosting providers and the service behind the AI assistant. These services may set their own strictly necessary cookies when they are used.",
     ],
   },
   {
     heading: "Managing cookies",
     paragraphs: [
-      "You can control or delete cookies through your browser settings at any time. Blocking strictly necessary cookies may stop parts of the site — such as staff sign-in — from working.",
+      "You can control or delete cookies through your browser settings at any time. Blocking strictly necessary cookies may stop parts of the site from working, such as staff sign-in.",
     ],
   },
   {
@@ -54,7 +54,7 @@ export default function CookiesPage() {
       eyebrow="Cookie policy"
       title="Cookies, explained simply."
       updated="September 2026"
-      intro="A short, honest explanation of the cookies this website uses — and the choices you have."
+      intro="A short, honest explanation of the cookies this website uses and the choices you have."
       sections={sections}
     />
   );

@@ -89,7 +89,7 @@
   }
 }
 
-/* Global overflow clip — prevents horizontal scroll from clipped elements */
+/* Global overflow clip - prevents horizontal scroll from clipped elements */
 html {
   overflow-x: clip;
 }
@@ -114,16 +114,65 @@ body {
   background: oklch(75% 0.115 88 / 40%);
 }
 
-/* Focus ring — instant, visible, high-contrast */
+/* Focus ring - instant, visible, high-contrast */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-/* Selection — powder-gold polish */
+/* Selection - powder-gold polish */
 ::selection {
   background: oklch(80% 0.128 85 / 30%);
   color: var(--color-ink);
+}
+
+/* Caret + scrollbars - browser surfaces themed from the palette */
+html {
+  caret-color: var(--color-accent-deep);
+  scrollbar-color: oklch(56% 0.03 250 / 45%) var(--color-paper-2);
+}
+
+/* Hero entrance - single authored motion moment (staggered via delay).
+ * Transform-only on purpose. An opacity fade from 0 with `both` fill puts the
+ * element (and its children) at opacity 0 during the delay and can render
+ * blank mid-flight in animation-less/paused or reduced-motion environments,
+ * and opacity animation on a backdrop-filter element is subject to Chromium
+ * paint bugs. The craft rule is "ease-out from an already-visible default":
+ * a pure lift keeps the copy readable at every frame and degrades to a
+ * static, fully visible state. */
+@keyframes rise-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in var(--dur-long) var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
+
+/* Chat thinking indicator - restrained pulse instead of bounce */
+@keyframes typing-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.typing-dot {
+  animation: typing-pulse 1.2s var(--ease-in-out) infinite;
 }
 
 /* Reduced motion */

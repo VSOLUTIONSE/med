@@ -33,7 +33,7 @@ export default function RAGChatBot() {
         parts: [
           {
             type: "text",
-            text: "Hello! I'm the MedAesthetics Assistant. Ask me anything about our treatments, pricing, consultations or booking — I'll do my best to help.",
+            text: "Hello! I'm the MedAesthetics Assistant. Ask me anything about our treatments, pricing, consultations or booking, and I'll do my best to help.",
           },
         ],
       },

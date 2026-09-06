@@ -48,4 +48,8 @@ next-env.d.ts
 tsc-*.txt
 biome-*.txt
 
+# local AI-tooling hook configs (machine-specific absolute paths — do not share)
+/.claude/settings.local.json
+/.codex/
+
 

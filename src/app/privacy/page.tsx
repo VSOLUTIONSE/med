@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalArticle, type LegalSection } from "../LegalArticle";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — MedAesthetics Bristol",
+  title: "Privacy Policy | MedAesthetics Bristol",
   description:
     "How MedAesthetics Bristol collects, uses and protects your information, including enquiries, bookings and the on-site AI assistant.",
 };
@@ -17,7 +17,7 @@ const sections: LegalSection[] = [
   {
     heading: "What we collect",
     bullets: [
-      "Contact details you give us — name, email address and phone number — when you enquire or book",
+      "Contact details you give us (name, email address and phone number) when you enquire or book",
       "Health information you share during a consultation, kept as part of your clinical record",
       "Messages you send us, including through the on-site assistant",
       "Basic, anonymous usage data about how the website is used",
@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
   {
     heading: "Sharing your information",
     paragraphs: [
-      "We never sell your information. It is shared only with the practitioners caring for you and with carefully chosen providers — booking, hosting, messaging and AI services — who process it on our behalf under agreement, or where the law requires it.",
+      "We never sell your information. It is shared only with the practitioners caring for you and with carefully chosen providers (for booking, hosting, messaging and AI services) who process it on our behalf under agreement, or where the law requires it.",
     ],
   },
   {

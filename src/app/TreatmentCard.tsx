@@ -20,15 +20,18 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({
   href,
   ctaLabel = "Learn more",
 }) => {
+  const ctaClassName =
+    "w-full flex items-center justify-center gap-2 py-2.5 border border-[var(--color-ink)] text-[var(--color-ink)] text-[var(--text-sm)] font-medium rounded-full transition-[background-color,color,transform] duration-[var(--dur-short)] hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] active:scale-[0.97]";
+
   return (
-    <div className="group bg-[var(--color-paper)] border border-[var(--color-rule)] hover:border-[var(--color-accent)]/40 transition-all duration-[var(--dur-long)] overflow-hidden flex flex-col h-full rounded-[var(--radius-lg)]">
+    <div className="group bg-[var(--color-paper)] border border-[var(--color-rule)] hover:border-[var(--color-accent)]/40 transition-colors duration-[var(--dur-long)] overflow-hidden flex flex-col h-full rounded-[var(--radius-lg)]">
       {/* Image */}
       <div className="relative h-52 overflow-hidden">
         {/* biome-ignore lint/performance/noImgElement: external Unsplash placeholder imagery */}
         <img
           src={imageUrl}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-[var(--dur-long)] group-hover:scale-[1.03]"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/10 to-transparent" />
@@ -51,7 +54,7 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({
             <span>{duration}</span>
           </div>
           <div className="text-right">
-            <span className="block text-[9px] uppercase tracking-wider text-[var(--color-muted)] mb-0.5">
+            <span className="block text-[var(--text-xs)] uppercase tracking-wider text-[var(--color-muted)] mb-0.5">
               From
             </span>
             <span className="text-[var(--color-ink)] font-semibold text-sm">
@@ -66,23 +69,20 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({
             {...(href.startsWith("http")
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
-            className="w-full flex items-center justify-center gap-2 py-2.5 border border-[var(--color-ink)] text-[var(--color-ink)] text-[var(--text-sm)] font-medium rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-all duration-[var(--dur-short)]"
+            className={ctaClassName}
           >
             {ctaLabel}
             <ArrowRight
               size={14}
-              className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all duration-[var(--dur-short)]"
+              className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-[opacity,margin] duration-[var(--dur-short)]"
             />
           </a>
         ) : (
-          <button
-            type="button"
-            className="w-full flex items-center justify-center gap-2 py-2.5 border border-[var(--color-ink)] text-[var(--color-ink)] text-[var(--text-sm)] font-medium rounded-full hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-all duration-[var(--dur-short)]"
-          >
+          <button type="button" className={ctaClassName}>
             {ctaLabel}
             <ArrowRight
               size={14}
-              className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all duration-[var(--dur-short)]"
+              className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-[opacity,margin] duration-[var(--dur-short)]"
             />
           </button>
         )}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalArticle, type LegalSection } from "../LegalArticle";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — MedAesthetics Bristol",
+  title: "Terms of Service | MedAesthetics Bristol",
   description:
     "Plain-language terms for using the MedAesthetics Bristol website and booking consultations and treatments at the clinic.",
 };
@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
   {
     heading: "Consultation comes first",
     paragraphs: [
-      "Every treatment begins with a consultation. Nothing is carried out without your informed consent, and you are welcome to decline treatment at any point — including on the day.",
+      "Every treatment begins with a consultation. Nothing is carried out without your informed consent, and you are welcome to decline treatment at any point, including on the day.",
     ],
   },
   {
@@ -67,7 +67,7 @@ export default function TermsPage() {
       eyebrow="Terms of service"
       title="Clear terms, in plain language."
       updated="September 2026"
-      intro="Short, honest terms for using our website and booking with the clinic — so you always know where you stand."
+      intro="Short, honest terms for using our website and booking with the clinic, so you always know where you stand."
       sections={sections}
     />
   );

@@ -89,7 +89,7 @@ export const MedspaAssistant: React.FC = () => {
         >
           <MessageSquare size={20} className="shrink-0" />
           <span
-            className={`overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-[var(--dur-short)] ${
+            className={`overflow-hidden whitespace-nowrap text-sm font-medium transition-[max-width,opacity] duration-[var(--dur-short)] ${
               showHint ? "max-w-[200px] opacity-100" : "max-w-0 opacity-0"
             }`}
           >
@@ -176,9 +176,9 @@ export const MedspaAssistant: React.FC = () => {
               {showThinking && (
                 <div className="flex justify-start">
                   <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[var(--color-rule)] bg-[var(--color-paper)] px-4 py-3 shadow-[0_1px_2px_oklch(20%_0.01_30_/_0.04)]">
-                    <span className="size-1.5 rounded-full bg-[var(--color-ink)]/30 animate-bounce [animation-delay:-0.3s]" />
-                    <span className="size-1.5 rounded-full bg-[var(--color-ink)]/30 animate-bounce [animation-delay:-0.15s]" />
-                    <span className="size-1.5 rounded-full bg-[var(--color-ink)]/30 animate-bounce" />
+                    <span className="typing-dot size-1.5 rounded-full bg-[var(--color-ink)]/30 [animation-delay:-0.3s]" />
+                    <span className="typing-dot size-1.5 rounded-full bg-[var(--color-ink)]/30 [animation-delay:-0.15s]" />
+                    <span className="typing-dot size-1.5 rounded-full bg-[var(--color-ink)]/30" />
                   </div>
                 </div>
               )}

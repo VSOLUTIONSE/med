@@ -77,7 +77,9 @@ Brand anchor: deep ink-navy (cool) · gold `#C8A45A` (warm).
 - Body:    Geist, weight 400
 - Mono:    Geist Mono, weight 400
 - Display tracking: -0.03em on display sizes, -0.02em on section headings
-- Type scale anchor: --text-display = clamp(2.5rem, 5vw + 0.75rem, 4.5rem)
+- Type scale anchor: --text-display = clamp(3rem, 6vw + 1rem, 5.5rem),
+  --text-display-s = clamp(2rem, 4vw + 0.5rem, 3.5rem), and
+  --text-display-xl (landing hero H1 only) = clamp(3.25rem, 5vw + 1.5rem, 6rem)
 
 ## Spacing
 4-point named scale. The values are in `tokens.css`. Pages must use named
@@ -162,7 +164,9 @@ tokens (`var(--space-md)`), never raw values.
   --text-2xl:  2.4414rem;
   --text-3xl:  3.0518rem;
   --text-4xl:  3.8147rem;
-  --text-display: clamp(2.5rem, 5vw + 0.75rem, 4.5rem);
+  --text-display: clamp(3rem, 6vw + 1rem, 5.5rem);
+  --text-display-s: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  --text-display-xl: clamp(3.25rem, 5vw + 1.5rem, 6rem); /* hero statement — larger min, room to breathe in a wide lane */
 
   --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:      cubic-bezier(0.7, 0, 0.84, 0);

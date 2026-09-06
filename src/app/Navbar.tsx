@@ -18,7 +18,7 @@ export const NavBar: React.FC = () => {
     <nav className="sticky top-0 z-50 border-b border-[var(--color-paper)]/10 bg-[var(--color-primary)]">
       <div className="max-w-[var(--page-max)] mx-auto px-[var(--page-gutter)]">
         <div className="flex justify-between items-center h-16">
-          {/* Wordmark — hard left */}
+          {/* Wordmark - hard left */}
           <a href="/" className="flex items-center gap-3">
             <Image
               src="/img/logo.jpg"
@@ -33,7 +33,7 @@ export const NavBar: React.FC = () => {
             </span>
           </a>
 
-          {/* Desktop nav links — centre / left-aligned next to wordmark */}
+          {/* Desktop nav links - centre / left-aligned next to wordmark */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <a
@@ -46,13 +46,13 @@ export const NavBar: React.FC = () => {
             ))}
           </div>
 
-          {/* Desktop CTA — hard right */}
+          {/* Desktop CTA - hard right */}
           <div className="hidden md:flex items-center gap-6">
             <a
               href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[var(--color-accent)] text-[var(--color-accent-ink)] px-5 py-2 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-2 bg-[var(--color-accent)] text-[var(--color-accent-ink)] px-5 py-2 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] focus-visible:outline-offset-2"
             >
               Book appointment
               <ArrowRight size={14} />

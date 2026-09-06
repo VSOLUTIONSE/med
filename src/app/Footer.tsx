@@ -17,10 +17,10 @@ const navigation = [
 ];
 
 const openingHours = [
-  { day: "Mon – Tue", time: "Closed" },
-  { day: "Wednesday", time: "10:00 – 19:00" },
-  { day: "Thursday", time: "10:00 – 19:00" },
-  { day: "Friday", time: "09:00 – 17:00" },
+  { day: "Mon to Tue", time: "Closed" },
+  { day: "Wednesday", time: "10:00 to 19:00" },
+  { day: "Thursday", time: "10:00 to 19:00" },
+  { day: "Friday", time: "09:00 to 17:00" },
   { day: "Saturday", time: "By appointment" },
   { day: "Sunday", time: "Closed" },
 ];
@@ -141,7 +141,11 @@ export const Footer: React.FC = () => {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-[var(--text-xs)] font-semibold text-[var(--color-accent)] hover:text-[var(--color-paper)] transition-colors duration-[var(--dur-short)]"
                   >
-                    Get directions <span aria-hidden="true">→</span>
+                    Get directions{" "}
+                    <ArrowRight
+                      size={12}
+                      className="text-[var(--color-accent)]"
+                    />
                   </a>
                 </span>
               </li>

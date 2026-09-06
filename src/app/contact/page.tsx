@@ -5,7 +5,7 @@ import { MedspaAssistant } from "../MedspaAssistant";
 import { NavBar } from "../Navbar";
 
 export const metadata: Metadata = {
-  title: "Contact & location — MedAesthetics Bristol",
+  title: "Contact & location | MedAesthetics Bristol",
   description:
     "Find MedAesthetics Bristol at 22 Acer Village, Bristol BS14 9BH. Call 07981 084434, email hello@medaestheticsbristol.co.uk, or book a consultation online.",
 };
@@ -19,9 +19,9 @@ const mapUrl =
 const hours = [
   { day: "Monday", time: "Closed" },
   { day: "Tuesday", time: "Closed" },
-  { day: "Wednesday", time: "10:00 – 19:00" },
-  { day: "Thursday", time: "10:00 – 19:00" },
-  { day: "Friday", time: "09:00 – 17:00" },
+  { day: "Wednesday", time: "10:00 to 19:00" },
+  { day: "Thursday", time: "10:00 to 19:00" },
+  { day: "Friday", time: "09:00 to 17:00" },
   { day: "Saturday", time: "By appointment" },
   { day: "Sunday", time: "Closed" },
 ];
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <NavBar />
 
       <main>
-        {/* Hero — Split diptych: copy left, proof image right */}
+        {/* Hero - Split diptych: copy left, proof image right */}
         <section
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
           aria-labelledby="contact-hero-heading"
@@ -85,7 +85,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Details — contact methods + opening hours */}
+        {/* Details - contact methods + opening hours */}
         <section
           className="bg-[var(--color-paper-2)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
           aria-labelledby="contact-details-heading"
@@ -203,14 +203,14 @@ export default function ContactPage() {
                 ))}
               </ul>
               <p className="mt-[var(--space-lg)] text-[var(--text-sm)] leading-[1.7] text-[var(--color-muted)]">
-                Same-day appointments are not available — we like to give
+                Same-day appointments are not available. We like to give
                 everyone their full, unhurried time.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Closing CTA — dark section, photo under deep-navy overlay */}
+        {/* Closing CTA - dark section, photo under deep-navy overlay */}
         <section
           className="relative overflow-hidden bg-[var(--color-ink)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)] text-center"
           aria-labelledby="contact-cta-heading"

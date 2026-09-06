@@ -1,10 +1,11 @@
 // src/app/api/chat/route.ts
-import { streamText, UIMessage, convertToModelMessages } from "ai";
+
 import { google } from "@ai-sdk/google";
+import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { searchDocuments } from "@/lib/search";
 
 // ---------------------------------------------------------------------------
-// Intent filter — skip search for non-research messages
+// Intent filter - skip search for non-research messages
 // ---------------------------------------------------------------------------
 const NON_SEARCH_PATTERNS =
   /^(hi|hello|hey|yo|sup|good\s*(morning|afternoon|evening)|bye|goodbye|see\s*ya|thanks|thank\s*you|cheers|ok|okay|sure|got\s*it|nice|great|cool|awesome|perfect|sounds\s*good|no\s*problem|you\s*rock|love\s*it|amazing|fantastic|brilliant|super|yes|yeah|yep|nah|no|nope|not\s*really|nothing|i'm\s*good|i'm\s*ok|later|talk\s*soon|take\s*care|have\s*a\s*nice|ttyl|cya|bye bye|tnx|thx|ty|tysm|ofc|np|yw|lol|haha|hehe|lmao|omg|wow|uh|um|err|ah|oh|yo)\s*[!.?]*$/i;
@@ -35,7 +36,7 @@ function buildSearchQuery(messages: UIMessage[]): string {
   const isFollowUp =
     latest.length < 40 ||
     /^(what|how|tell|and|but|ok|so|what about|what about the|how about|and the|is it|does it|can you|could you|would you|i want|i need|i'm looking|what's the|whats the)/i.test(
-      latest
+      latest,
     );
 
   if (isFollowUp && userMessages.length >= 2) {
@@ -47,7 +48,7 @@ function buildSearchQuery(messages: UIMessage[]): string {
 }
 
 // ---------------------------------------------------------------------------
-// Route handler — pre-search (no tool-calling roundtrip)
+// Route handler - pre-search (no tool-calling roundtrip)
 // ---------------------------------------------------------------------------
 export async function POST(req: Request) {
   const startTime = Date.now();
@@ -58,7 +59,7 @@ export async function POST(req: Request) {
     const lastMsg = messages[messages.length - 1];
     const userText =
       lastMsg?.parts?.find((p) => p.type === "text")?.type === "text"
-        ? lastMsg.parts.find((p) => p.type === "text")?.text ?? ""
+        ? (lastMsg.parts.find((p) => p.type === "text")?.text ?? "")
         : "";
 
     console.log("[Chat] Request received:", {
@@ -72,7 +73,9 @@ export async function POST(req: Request) {
     // Pre-search: run embedding + vector search before LLM call
     let searchContext = "";
     if (!skipSearch && searchQuery) {
-      console.log("[Chat] Pre-search:", { query: searchQuery.substring(0, 80) });
+      console.log("[Chat] Pre-search:", {
+        query: searchQuery.substring(0, 80),
+      });
       try {
         const results = await searchDocuments(searchQuery, 8, 0.35);
         console.log("[Chat] Search results:", {
@@ -88,18 +91,18 @@ export async function POST(req: Request) {
     }
 
     const systemPrompt = skipSearch
-      ? `You are the friendly AI assistant for MedAesthetics Bristol. Be warm, concise, conversational. This is a greeting — respond briefly and invite them to ask a question.`
-      : `You are the friendly AI assistant for MedAesthetics Bristol — a medical-led facial aesthetics clinic in Bristol.
+      ? `You are the friendly AI assistant for MedAesthetics Bristol. Be warm, concise, conversational. This is a greeting. Respond briefly and invite them to ask a question.`
+      : `You are the friendly AI assistant for MedAesthetics Bristol, a medical-led facial aesthetics clinic in Bristol.
 
 RULES:
 - Only use facts from the knowledge base below. Never invent details.
-- If the knowledge base has no relevant info, say: "I don't have that on file — please call us on 07981 084434 or book an appointment and we'll be happy to help!"
+- If the knowledge base has no relevant info, say: "I don't have that on file. Please call us on 07981 084434 or book an appointment and we'll be happy to help!"
 - Keep replies to 2-4 sentences unless more detail is genuinely needed.
 - Always end warmly (e.g. "Let me know if you have any other questions!").
 
 LINKS:
 - When mentioning any treatment or service, include one booking link using the FaceConsent URL from the knowledge base.
-- All treatments share the same booking URL — use it once per response.
+- All treatments share the same booking URL. Use it once per response.
 - Format: [Book appointment](exact-faceconsent-url-from-knowledge-base)
 - If no FaceConsent URL is found in the knowledge base, do NOT include any link.
 - Never invent or guess URLs.

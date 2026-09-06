@@ -12,6 +12,7 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
+  Star,
   UserCheck,
 } from "lucide-react";
 import { Footer } from "./Footer";
@@ -31,7 +32,7 @@ const principles = [
   {
     icon: <Award size={20} />,
     title: "Natural results",
-    text: "We enhance your natural beauty. No overfilling, no dramatic changes — just a refreshed, authentic you.",
+    text: "We enhance your natural beauty. No overfilling, no dramatic changes. Just a refreshed, authentic you.",
   },
   {
     icon: <HeartPulse size={20} />,
@@ -69,7 +70,7 @@ const treatments = [
     description:
       "Subtle, precise treatment to soften the appearance of expression lines while keeping you looking like yourself.",
     priceFrom: "£195",
-    duration: "30–45 mins",
+    duration: "30-45 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=1000&auto=format&fit=crop",
   },
@@ -78,7 +79,7 @@ const treatments = [
     description:
       "Carefully considered volume and definition to restore balance, structure and a refreshed, natural look.",
     priceFrom: "£250",
-    duration: "45–60 mins",
+    duration: "45-60 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1000&auto=format&fit=crop",
   },
@@ -87,7 +88,7 @@ const treatments = [
     description:
       "Evidence-led treatments that support healthier, brighter skin and a complexion that feels more confident.",
     priceFrom: "£150",
-    duration: "30–60 mins",
+    duration: "30-60 mins",
     imageUrl:
       "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1000&auto=format&fit=crop",
   },
@@ -96,13 +97,13 @@ const treatments = [
 const stories = [
   {
     quote:
-      "I was so worried about looking overdone. The consultation put me completely at ease — I left looking like myself, just more rested.",
+      "I was so worried about looking overdone. The consultation put me completely at ease. I left looking like myself, just more rested.",
     name: "Amelia R.",
     context: "Anti-wrinkle",
   },
   {
     quote:
-      "Everything was explained before I was asked to decide anything. No pressure, no upsell — that honesty is why I came back.",
+      "Everything was explained before I was asked to decide anything. No pressure, no upsell. That honesty is why I came back.",
     name: "Priya S.",
     context: "Skin rejuvenation",
   },
@@ -118,7 +119,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
       {/* Announcement bar */}
-      <div className="bg-[var(--color-ink)] px-4 py-2 text-center text-[11px] font-medium tracking-[0.1em] text-[var(--color-paper)]/70">
+      <div className="bg-[var(--color-ink)] px-4 py-2 text-center text-[var(--text-xs)] font-medium tracking-[0.1em] text-[var(--color-paper)]/85">
         <span>Now welcoming new consultation appointments in Bristol. </span>
         <a
           href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
@@ -133,12 +134,12 @@ export default function Home() {
       <NavBar />
 
       <main>
-        {/* Hero — full-bleed video, navy display type over a light scrim (keeps bold blue text + CTAs high-contrast) */}
+        {/* Hero - full-bleed video, split studio: narrative statement left, action panel right */}
         <section
-          className="relative flex h-[92svh] min-h-[560px] max-h-[900px] items-center overflow-hidden bg-[var(--color-ink)]"
+          className="relative flex min-h-[92svh] items-center overflow-hidden bg-[var(--color-ink)] py-[var(--space-2xl)] lg:h-[92svh] lg:min-h-[600px] lg:max-h-[900px] lg:py-0"
           aria-labelledby="hero-heading"
         >
-          {/* Ambient footage — "Facial treatment close-up" by Gustavo Fring, Pexels (free licence) */}
+          {/* Ambient footage - "Facial treatment close-up" by Gustavo Fring, Pexels (free licence) */}
           <video
             src="https://videos.pexels.com/video-files/4264884/4264884-hd_1920_1080_30fps.mp4"
             poster="https://images.pexels.com/photos/7446658/pexels-photo-7446658.jpeg?auto=compress&cs=tinysrgb&w=1600"
@@ -149,79 +150,107 @@ export default function Home() {
             className="absolute inset-0 h-full w-full object-cover"
           />
 
-          {/* Light paper scrim — lifts the copy lane so navy type + buttons contrast well against footage */}
+          {/* Light paper scrim - lifts the copy lane so navy type + buttons contrast well against footage */}
           <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-paper)]/90 via-[var(--color-paper)]/55 to-[var(--color-paper)]/20" />
 
-          <div className="relative z-10 mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
-            <div className="max-w-xl">
-              <p className="mb-[var(--space-md)] flex items-center gap-3 text-[var(--text-xs)] font-bold uppercase tracking-[0.18em] text-[var(--color-accent-deep)]">
+          <div className="relative z-10 mx-auto grid w-full max-w-[var(--page-max)] items-center gap-[var(--space-2xl)] px-[var(--page-gutter)] lg:grid-cols-12 lg:gap-[var(--space-3xl)]">
+            {/* Narrative lane - the statement */}
+            <div className="lg:col-span-8">
+              <p
+                style={{ animationDelay: "0ms" }}
+                className="rise-in mb-[var(--space-md)] flex items-center gap-3 text-[var(--text-sm)] font-bold uppercase tracking-[0.18em] text-[var(--color-accent-deep)]"
+              >
                 <span
                   aria-hidden="true"
-                  className="h-px w-8 bg-[var(--color-accent-deep)]"
+                  className="h-px w-10 bg-[var(--color-accent-deep)]"
                 />
                 Bespoke aesthetics in Bristol
               </p>
               <h1
                 id="hero-heading"
-                className="font-[var(--font-display)] text-[var(--text-display)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--color-primary)]"
+                style={{ animationDelay: "90ms" }}
+                className="rise-in font-[var(--font-display)] max-w-4xl text-[var(--text-display-xl)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--color-primary)]"
               >
-                Clinical expertise.{" "}
-                <span className="text-[var(--color-accent-deep)]">
+                <span className="block">Clinical expertise.</span>
+                <span className="block text-[var(--color-accent-deep)]">
                   Beautiful results.
                 </span>
               </h1>
-              <p className="mt-[var(--space-lg)] max-w-lg text-[var(--text-base)] font-medium leading-[1.8] text-[var(--color-ink)]/85">
+              <p
+                style={{ animationDelay: "180ms" }}
+                className="rise-in mt-[var(--space-lg)] max-w-xl text-[var(--text-md)] font-medium leading-[1.75] text-[var(--color-ink)]/85"
+              >
                 Advanced facial aesthetic and skin rejuvenation treatments in a
                 calm, professional setting. Every journey begins with
                 understanding your goals, your features, and what feels right
                 for you.
               </p>
-              <div className="mt-[var(--space-xl)] flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-bold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  Book appointment <ArrowRight size={15} />
-                </a>
-                <a
-                  href="#treatments"
-                  className="inline-flex items-center justify-center border border-[var(--color-primary)]/50 text-[var(--color-primary)] px-6 py-3 text-sm font-bold rounded-full transition-all duration-[var(--dur-short)] hover:bg-[var(--color-primary)] hover:text-[var(--color-paper)]"
-                >
-                  Explore treatments
-                </a>
-              </div>
-              <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--color-rule)] pt-[var(--space-lg)]">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tracking-tight text-[var(--color-ink)]">
-                    5.0
-                  </span>
+            </div>
+
+            {/* Action lane - glass panel with CTAs + trust proof */}
+            <div className="lg:col-span-4">
+              <div
+                style={{ animationDelay: "270ms" }}
+                className="rise-in rounded-[var(--radius-lg)] border border-[var(--color-paper)]/70 bg-[var(--color-paper)]/90 p-[var(--space-lg)] shadow-2xl backdrop-blur-md"
+              >
+                <p className="mb-[var(--space-md)] flex items-center gap-3 text-[var(--text-sm)] font-bold uppercase tracking-[0.18em] text-[var(--color-accent-deep)]">
                   <span
                     aria-hidden="true"
-                    className="text-[var(--text-xs)] tracking-[0.18em] text-[var(--color-accent-deep)]"
+                    className="h-px w-6 bg-[var(--color-accent-deep)]"
+                  />
+                  Begin here
+                </p>
+                <div className="flex flex-col gap-3">
+                  <a
+                    href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-[var(--color-primary)] text-[#E8E6E2] px-8 py-4  font-bold rounded-full transition-[background-color,color,box-shadow,transform] duration-[var(--dur-short)] hover:bg-[var(--color-paper)] hover:text-[var(--color-primary)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                   >
-                    ★★★★★
-                  </span>
-                  <span className="text-[var(--text-xs)] text-[var(--color-muted)]">
-                    rated by patients
-                  </span>
+                    Book appointment <ArrowRight size={18} />
+                  </a>
+                  <a
+                    href="#treatments"
+                    className="inline-flex items-center justify-center border border-[var(--color-primary)]/50 text-[var(--color-primary)] px-8 py-4 text-[var(--text-base)] font-bold rounded-full transition-[background-color,color,transform] duration-[var(--dur-short)] hover:bg-[var(--color-primary)] hover:text-[var(--color-paper)] active:scale-[0.97]"
+                  >
+                    Explore treatments
+                  </a>
                 </div>
-                <a
-                  href="https://www.instagram.com/medaestheticsbristol"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)]/95 px-3 py-1.5 text-[var(--text-xs)] font-semibold text-[var(--color-ink)] transition-colors duration-[var(--dur-short)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent-deep)]"
-                >
-                  <Instagram size={13} />
-                  @medaestheticsbristol
-                </a>
+                <div className="mt-[var(--space-lg)] flex flex-col gap-3 border-t border-[var(--color-rule)] pt-[var(--space-md)]">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[var(--text-lg)] font-extrabold tracking-tight text-[var(--color-ink)]">
+                      5.0
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex items-center gap-0.5 text-[var(--color-accent-deep)]"
+                    >
+                      <Star size={14} fill="currentColor" strokeWidth={0} />
+                      <Star size={14} fill="currentColor" strokeWidth={0} />
+                      <Star size={14} fill="currentColor" strokeWidth={0} />
+                      <Star size={14} fill="currentColor" strokeWidth={0} />
+                      <Star size={14} fill="currentColor" strokeWidth={0} />
+                    </span>
+                    <span className="text-[var(--text-sm)] text-[var(--color-muted)]">
+                      rated by patients
+                    </span>
+                  </div>
+                  <a
+                    href="https://www.instagram.com/medaestheticsbristol"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)]/95 px-3.5 py-2 text-[var(--text-sm)] font-semibold text-[var(--color-ink)] transition-colors duration-[var(--dur-short)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent-deep)]"
+                  >
+                    <Instagram size={14} />
+                    @medaestheticsbristol
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Conversation opener — typographic section */}
+        {/* Conversation opener - typographic section */}
         <section
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)] max-w-[var(--page-max)] mx-auto text-center"
           aria-labelledby="conversation-heading"
@@ -236,7 +265,7 @@ export default function Home() {
           <p className="mx-auto mt-[var(--space-lg)] max-w-lg text-[var(--text-base)] leading-[1.8] text-[var(--color-ink-2)]">
             The best place to begin is with an honest conversation about what
             you see, how you feel, and what you would like to explore. We will
-            help you find the language — and the options — that feel right.
+            help you find the language and the options that feel right.
           </p>
           <a
             href="#consultation"
@@ -247,7 +276,7 @@ export default function Home() {
           </a>
         </section>
 
-        {/* Treatments — grid section */}
+        {/* Treatments - grid section */}
         <section
           id="treatments"
           className="bg-[var(--color-paper-2)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -270,7 +299,11 @@ export default function Home() {
                 href="/treatments"
                 className="text-[var(--text-sm)] font-semibold text-[var(--color-ink)] underline decoration-[var(--color-accent)] underline-offset-4 hover:text-[var(--color-accent-deep)] transition-colors"
               >
-                View all treatments <span aria-hidden="true">→</span>
+                View all treatments{" "}
+                <ArrowRight
+                  size={14}
+                  className="text-[var(--color-accent-deep)]"
+                />
               </a>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
@@ -281,7 +314,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Patient stories — editorial social proof on powder-gold wash */}
+        {/* Patient stories - editorial social proof on powder-gold wash */}
         <section
           id="stories"
           className="bg-[var(--color-accent-soft)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -331,7 +364,7 @@ export default function Home() {
                   </p>
                   <p className="mt-1 text-[var(--text-xs)] leading-[1.7] text-[var(--color-paper)]/70">
                     Treatment education, aftercare tips and real patient moments
-                    — @medaestheticsbristol
+                    at @medaestheticsbristol
                   </p>
                   <span className="mt-[var(--space-md)] inline-flex items-center gap-1.5 text-[var(--text-xs)] font-semibold text-[var(--color-accent)]">
                     Follow along
@@ -346,7 +379,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Approach — Split diptych: text left, principles right */}
+        {/* Approach - Split diptych: text left, principles right */}
         <section
           id="about"
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -373,7 +406,7 @@ export default function Home() {
                   href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                  className="inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                 >
                   Book appointment <ArrowRight size={15} />
                 </a>
@@ -413,7 +446,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Consultation steps — horizontal flow */}
+        {/* Consultation steps - horizontal flow */}
         <section
           id="consultation"
           className="bg-[var(--color-paper-2)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -452,7 +485,7 @@ export default function Home() {
             <div className="mt-[var(--space-2xl)] text-center">
               <a
                 href="#booking"
-                className="inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-8 py-3.5 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-8 py-3.5 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
               >
                 Book your consultation <ArrowRight size={15} />
               </a>
@@ -460,7 +493,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Reassurance — chips */}
+        {/* Reassurance - chips */}
         <section
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)] max-w-[var(--page-max)] mx-auto text-center"
           aria-labelledby="reassurance-heading"
@@ -497,7 +530,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* AI Assistant — Split diptych: text left, widget preview right */}
+        {/* AI Assistant - Split diptych: text left, widget preview right */}
         <section
           className="bg-[var(--color-paper-2)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
           aria-labelledby="assistant-heading"
@@ -520,7 +553,7 @@ export default function Home() {
               </p>
               <button
                 type="button"
-                className="mt-[var(--space-xl)] inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                className="mt-[var(--space-xl)] inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent("open-medspa-assistant"))
                 }
@@ -561,7 +594,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact — details & location */}
+        {/* Contact - details & location */}
         <section
           id="contact"
           className="px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)]"
@@ -587,7 +620,7 @@ export default function Home() {
                 href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-[var(--space-xl)] inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                className="mt-[var(--space-xl)] inline-flex items-center gap-2 bg-[var(--color-primary)] text-[var(--color-paper)] px-6 py-3 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
               >
                 Book appointment <ArrowRight size={15} />
               </a>
@@ -619,7 +652,11 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-[var(--text-xs)] font-semibold text-[var(--color-accent-deep)] hover:text-[var(--color-ink)] transition-colors duration-[var(--dur-short)]"
                   >
-                    Get directions <span aria-hidden="true">→</span>
+                    Get directions{" "}
+                    <ArrowRight
+                      size={12}
+                      className="text-[var(--color-accent-deep)]"
+                    />
                   </a>
                 </div>
               </li>
@@ -661,7 +698,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Booking CTA — dark section, photo under deep-navy overlay */}
+        {/* Booking CTA - dark section, photo under deep-navy overlay */}
         <section
           id="booking"
           className="relative overflow-hidden bg-[var(--color-ink)] px-[var(--page-gutter)] py-[var(--space-3xl)] lg:py-[var(--space-4xl)] text-center"
@@ -674,7 +711,8 @@ export default function Home() {
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-ink)]/25 via-[var(--color-ink)]/20 to-[var(--color-ink)]/30" />
+          {/* Design.md lock: photo under deep-navy overlay at ink ≥ 80% opacity */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-ink)]/85 via-[var(--color-ink)]/80 to-[var(--color-ink)]/85" />
           <div className="relative z-10">
             <p className="mb-[var(--space-sm)] text-[var(--text-xs)] font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">
               Begin somewhere simple
@@ -691,13 +729,13 @@ export default function Home() {
                 href="https://facesconsent.com/v1/bookings/aisha-sahi?clinicSlug=medaesthetics-bristol-90bd55420410"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[var(--color-accent)] text-[var(--color-accent-ink)] px-7 py-3.5 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--color-accent)] text-[var(--color-accent-ink)] px-7 py-3.5 text-sm font-semibold rounded-full transition-[box-shadow,transform] duration-[var(--dur-short)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
               >
                 Book appointment
               </a>
               <a
                 href="/contact"
-                className="border border-[var(--color-paper)]/60 text-[var(--color-paper)] px-7 py-3.5 text-sm font-semibold rounded-full transition-all duration-[var(--dur-short)] hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)]"
+                className="border border-[var(--color-paper)]/60 text-[var(--color-paper)] px-7 py-3.5 text-sm font-semibold rounded-full transition-[background-color,color,transform] duration-[var(--dur-short)] hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)] active:scale-[0.97]"
               >
                 Contact the clinic
               </a>
