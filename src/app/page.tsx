@@ -151,7 +151,7 @@ export default function Home() {
           />
 
           {/* Light paper scrim - lifts the copy lane so navy type + buttons contrast well against footage */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-paper)]/90 via-[var(--color-paper)]/55 to-[var(--color-paper)]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-paper)]/75 via-[var(--color-paper)]/40 to-[var(--color-paper)]/10" />
 
           <div className="relative z-10 mx-auto grid w-full max-w-[var(--page-max)] items-center gap-[var(--space-2xl)] px-[var(--page-gutter)] lg:grid-cols-12 lg:gap-[var(--space-3xl)]">
             {/* Narrative lane - the statement */}
